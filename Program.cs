@@ -86,20 +86,3 @@ namespace StudentPortalWeb
         }
     }
 }
-
-#region 📋 Full TODO Checklist
-// ---------------------------------------------------------------------
-// Nothing in Program.cs today. Routing finished yesterday.
-//
-// Controllers/StudentsController.cs
-//   TODO 1: One action that answers with four different kinds of result  [Block 1]
-//   TODO 2: One action that proves where each parameter came from        [Block 2]
-//   TODO 3: The empty form — the GET half of Create                      [Block 3]
-//   TODO 4: The POST half of Create, and the attribute that marks it     [Block 3]
-//   TODO 6: Refuse to save when the submitted data breaks the rules      [Block 4]
-//   TODO 7: Save, then redirect instead of rendering                     [Block 5]
-//
-// Models/StudentPortalContext.cs
-//   TODO 5: Add the validation rules the form will be checked against    [Block 4]
-// ---------------------------------------------------------------------
-#endregion
