@@ -1,0 +1,22 @@
+﻿@* LAB 18 — Lab ID: 20 | CHIP_YEAR = 1 | CHIP_LABEL = Year 1 *@
+@* model means one Student in this file because it explicitly declares '@model Student', whereas Index.cshtml declares '@model List<Student>' and receives the whole collection from the controller action *@
+
+@* the browser receive: <span class="badge bg-warning text-dark" title="rendered by mirley">Year 1</span>
+
+removing @addTagHelper causes the tag helper to be ignored, emitting the raw custom tag directly to browser source (<year-chip for="1"></year-chip>)
+removing TagMode causes the element to output as a self-closing tag (<span ... />), rendering an empty element with invisible inner text
+renaming the element to 'yearchip' without a hyphen bypasses Razor's tag helper processing, emitting <yearchip> directly as an unknown HTML element
+
+All three fail silently and invisibly without throwing runtime exceptions because unrecognised HTML tags and invalid custom attributes are treated as valid syntax by both Razor and the browser
+*@
+
+
+
+@model Student
+
+<tr>
+    <td>@Model.Id</td>
+    <td><a asp-controller="Students" asp-action="Details" asp-route-id="@Model.Id">@Model.FullName</a></td>
+    <td><year-chip for="@Model.YearOfStudy" /></td>
+    <td><gpa-badge for="@Model.Gpa" /></td>
+</tr>

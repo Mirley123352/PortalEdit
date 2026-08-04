@@ -18,6 +18,7 @@
 <table class="table table-striped">
     <thead>
         <tr>
+            <th>Id</th>
             <th>Full Name</th>
             <th>Year</th>
             <th>GPA</th>
@@ -26,11 +27,8 @@
     <tbody>
         @foreach (var student in Model)
         {
-            <tr>
-                <td>@student.FullName</td>
-                <td>@student.YearOfStudy</td>
-                <td>@student.Gpa.ToString("F2")</td>
-            </tr>
+            
+            <partial name="_StudentRow" model="student" />
         }
     </tbody>
 </table>

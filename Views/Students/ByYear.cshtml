@@ -1,3 +1,4 @@
+
 @model List<Student>
 @*
     Views/Students/ByYear.cshtml — PRE-TYPED, NOT TODAY'S TOPIC.
@@ -12,6 +13,7 @@
 <table class="table table-striped">
     <thead>
         <tr>
+            <th>Id</th>
             <th>Full Name</th>
             <th>Year</th>
             <th>GPA</th>
@@ -20,11 +22,10 @@
     <tbody>
         @foreach (var student in Model)
         {
-            <tr>
-                <td>@student.FullName</td>
-                <td>@student.YearOfStudy</td>
-                <td>@student.Gpa.ToString("F2")</td>
-            </tr>
+            @*
+            If <partial name="_StudentRow" /> had been written without a model attribute inside the loop, the partial would inherit the parent view's model (List<Student>) rather than the loop item (Student), causing an InvalidOperationException at render time due to a model type mismatch
+            *@
+            <partial name="_StudentRow" model="student" />
         }
     </tbody>
 </table>
